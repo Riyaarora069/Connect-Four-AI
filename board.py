@@ -54,6 +54,35 @@ def check_winner(board,piece):
             if(board[r][c]==board[r-1][c+1]==board[r-2][c+2]==board[r-3][c+3]==piece):
                 return True
     return False
+def game_loop():
+    turn=0
+    while True:
+        printboard()
+        if(turn%2==0):
+            column=int(input("Enter the column number:"))
+            drop_piece(board,column,"X")
+            if check_winner(board,"X")==True:
+                printboard()
+                print("You won!")
+                break
+        else:
+                drop_piece(board,ai_column,"O")
+                if check_winner(board,"O")==True:
+                    printboard()
+                    print("AI won!")
+                    break
+        if is_board_full(board):
+            printboard()
+            print("Game Draw!")
+            break
+        turn=turn+1
+
+
+
+
+
+
+
 
     
 
