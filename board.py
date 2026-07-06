@@ -7,7 +7,7 @@ def createboard():
         board.append(row)
     return board
 board=createboard()
-def printboard():
+def printboard(board):
     for i in range(0,7):
         print(i,end=" ")
     print()
@@ -15,15 +15,14 @@ def printboard():
         for cell in row:
             print(cell,end=" ")
         print()
-printboard()
+printboard(board)
 def drop_piece(board,col,piece):
 
     for i in range(5,-1,-1):
         if board[i][col]==".":
             board[i][col]=piece 
             return  
-    printboard()
-drop_piece()
+    printboard(board)
 def is_board_full(board):
     for row in board:
         for cell in row:
@@ -32,7 +31,7 @@ def is_board_full(board):
     return True
 
 is_board_full(board)
-if(is_board_full==True):
+if is_board_full(board):
     print("Game OVER!")
 else:
     print("Yes, you can continue the game.")
@@ -54,6 +53,12 @@ def check_winner(board,piece):
             if(board[r][c]==board[r-1][c+1]==board[r-2][c+2]==board[r-3][c+3]==piece):
                 return True
     return False
+def ai_move(board):
+    import random
+    while True:
+        column=random.randint(0,6)
+        if board[0][column]==".":
+            return column
 def game_loop():
     board=createboard()
     turn=0
@@ -63,27 +68,21 @@ def game_loop():
             column=int(input("Enter the column number:"))
             drop_piece(board,column,"X")
             if check_winner(board,"X")==True:
-                printboard()
+                printboard(board)
                 print("You won!")
                 break
         else:
                 ai_column=ai_move(board)
                 drop_piece(board,ai_column,"O")
                 if check_winner(board,"O")==True:
-                    printboard()
+                    printboard(board)
                     print("AI won!")
                     break
         if is_board_full(board):
-            printboard()
+            printboard(board)
             print("Game Draw!")
             break
         turn=turn+1
-def ai_move(board):
-    import random
-    while True:
-        column=random.randint(0,6)
-        if board[0][column]==".":
-            return column
         
 game_loop()
 
