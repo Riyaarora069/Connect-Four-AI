@@ -16,12 +16,12 @@ def printboard():
             print(cell,end=" ")
         print()
 printboard()
-def drop_piece():
-    col=int(input("Enter the column number:"))
+def drop_piece(board,col,piece):
+
     for i in range(5,-1,-1):
         if board[i][col]==".":
-            board[i][col]="X"
-            break 
+            board[i][col]=piece 
+            return  
     printboard()
 drop_piece()
 def is_board_full(board):
@@ -55,9 +55,10 @@ def check_winner(board,piece):
                 return True
     return False
 def game_loop():
+    board=createboard()
     turn=0
     while True:
-        printboard()
+        printboard(board)
         if(turn%2==0):
             column=int(input("Enter the column number:"))
             drop_piece(board,column,"X")
@@ -66,6 +67,7 @@ def game_loop():
                 print("You won!")
                 break
         else:
+                ai_column=ai_move(board)
                 drop_piece(board,ai_column,"O")
                 if check_winner(board,"O")==True:
                     printboard()
@@ -76,25 +78,14 @@ def game_loop():
             print("Game Draw!")
             break
         turn=turn+1
-
-
-
-
-
-
-
-
-    
-
-
+def ai_move(board):
+    import random
+    while True:
+        column=random.randint(0,6)
+        if board[0][column]==".":
+            return column
         
-
-
-
-
-
-
-
+game_loop()
 
 
 
